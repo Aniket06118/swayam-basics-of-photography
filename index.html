@@ -68,7 +68,7 @@ button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 </main>
 <script>
 const RAW=`1|Camera Obscura means|The Light Chambers|The Darkened Chambers|The Tight Chambers|1
-1|The first picture was printed by whom?|Times Life magazine|Indian Express|National Geographic|0
+1|The first picture was printed by whom?|Times Life magazine|Indian Express|National Geographic|2
 1|______ was the first to make a permanent image.|Joseph Niepce|Louis Daguerre|Fox Talbot|0
 1|______ was taken in 1861.|First picture of a Person|First picture|First coloured photo|2
 1|First digital camera was ______.|Kodak DCS 10|Sony Mavica|Konica C35-AF|1
@@ -135,8 +135,58 @@ const RAW=`1|Camera Obscura means|The Light Chambers|The Darkened Chambers|The T
 7|Besides capturing street moments, how has Saurabh Chatterjee made his biggest impact on contemporary Indian photography?|By inventing new camera sensor designs|By training thousands of students through workshops|By documenting the American Civil War|1
 7|Which pioneering photographer was born in Calcutta and favoured emotional mood and soft focus over technical sharpness?|Dorothea Lange|Annie Leibovitz|Julia Margaret Cameron|2
 7|Which three lights make up the classic studio three-point lighting setup?|High-key light, low-key light, and Paramount light|Main light, fill light, and back light|Butterfly light, shadow light, and background light|1
-7|Which Indian photographer used vivid Kodachrome film to document markets and ghats and gained recognition at MoMA and Tate Modern?|Raghu Rai|Raghubir Singh|Saurabh Chatterjee|1`;
-const Q=RAW.split("\n").map(l=>{const p=l.split("|");return{t:p[0],q:p[1],o:[p[2],p[3],p[4]],a:+p[5]}});
+7|Which Indian photographer used vivid Kodachrome film to document markets and ghats and gained recognition at MoMA and Tate Modern?|Raghu Rai|Raghubir Singh|Saurabh Chatterjee|1
+8|Which lens is best for isolating a distant subject, such as a lone tree on a far hill or distant wildlife?|Ultra-wide-angle lens|Macro extension tube|Telephoto lens|2
+8|Which filter reduces unwanted glare, enriches skies, and increases natural colour saturation?|Graduated neutral density filter|Reverse neutral density filter|Polarizing filter|2
+8|Which aperture should you choose to keep both the immediate foreground and the distant background in sharp focus?|A medium aperture like f/4|A narrow aperture like f/16 or f/22|A completely open lens iris|1
+8|Which lighting conditions are most suitable for black-and-white photography?|Early morning|Overcast day|Evening|1
+8|______ is done with the eye, and ______ is done with imagination.|Photography, Painting|Painting, Photography|Photography, Photography|0
+8|Which three layers can you use to compose an expansive view and create a sense of scale, depth, and dimension?|Left, right, and centre divisions|Highlight, midtone, and shadow blocks|Foreground, midground, and background|2
+8|Which of these is a type of photography?|Product|Packaging|Promoting|0
+8|What are photographs used in advertisements without hiring a photographer called?|Stock|Experimental|Candid|0
+8|Which technique captures several images of the same scene at different exposure values so they can be combined later for balanced highlights and shadows?|Intentional camera movement (ICM)|Exposure bracketing|Panorama stitching|1
+8|Which natural lighting window creates a cool mood just before sunrise or just after sunset?|The golden hour|Midday sun|The blue hour|2
+9|What is covering events that make day-to-day news called?|Spot News Photojournalism|Glamour Photojournalism|Sports Photojournalism|0
+9|In which types of photojournalism is the risk to the photographer’s life higher?|War Photojournalism and Wildlife Photojournalism|Sports Photojournalism and Glamour Photojournalism|Spot News Photojournalism and Soft Stories|0
+9|Who took the widely seen photographs of Nehru and Gandhi?|Henri Cartier-Bresson|Sunil Janah|Raja Deen Dayal|1
+9|What is the application of image-editing techniques to photographs to create an illusion called?|Lighting|High Dynamic Range Imaging|Digital Photo Manipulation|2
+9|Rights-managed images are also called ______.|Copyrighted images|License-free images|Licensed images|2
+9|Which of the following photographers is not associated with Magnum Photos?|Bresson|Raghu Rai|Man Ray|2
+9|Who said, “Your first 10,000 photographs are your worst”?|Henri Cartier-Bresson|Yousuf Karsh|Robert Capa|0
+9|Whose portrait made Yousuf Karsh famous?|John Kennedy|Self Portrait|Churchill|2
+9|Who led the Pictorialist movement, which helped establish photography as an art form alongside drawing and painting?|Alfred|Raghu Rai|Man Ray|0
+9|What is T. Kasinath well known for?|Industrial Photography|Nudes|Contre-jour|2
+10|What helps you generate creative solutions?|Constructive criticism|Biased view|Autocratic behaviour|0
+10|What is a note acknowledging the source of a published photograph called?|Photo credit|Designation|Curiosity|0
+10|The caption and story should ______ each other.|Repeat|Complement|Replicate|1
+10|Which of the following colour spaces does TIFF support?|Water colour|Crayon colour|RGB, CMYK, component colours|2
+10|Which software can be used to convert an image file to DNG format?|MS Word|Adobe Illustrator|Adobe Photoshop and Lightroom|2
+10|A RAW file is stored in which type of format?|Processed format|Unprocessed format|Unmixed format|1
+10|According to the course, how many bits per pixel can RAW format store?|8 bits per pixel|24 bits per pixel|48 bits per pixel|2
+10|What happens to image quality at each stage of lossy encoding?|It degrades.|It improves.|It remains unchanged.|0
+10|What is the file size limit for a PSD file?|1 GB|2 GB|3 GB|1
+10|What does PSB stand for?|Photoshop Big|Photoshop Bitmap|Photoshop Bug|0
+11|What distinguishes the Patch Tool from other healing tools?|It turns the entire canvas black and white.|It copies fonts into your image layers.|It blends sampled textures with the target area to create a seamless repair.|2
+11|Why is the Content-Aware tool more useful than a basic selection tool when removing a large object like a building?|It automatically fills the empty area with matching elements, such as the sky.|It automatically deletes the entire file to save space.|It leaves an empty transparent space behind the object.|0
+11|Which tool copies an exact replica of part of an image without altering the source area?|Clone Stamp Tool|Adjustment Brush|Sharpen Tool|0
+11|What is the main difference between Opacity and Fill?|Opacity affects only layer effects, while Fill affects the whole layer.|Opacity affects the entire layer, while Fill affects only the layer’s pixels and leaves layer styles visible.|Fill removes the object completely, while Opacity preserves a 10% shadow.|1
+11|Which lock prevents an element from being moved across the canvas?|Transparency lock|Position lock|Image pixel lock|1
+11|How can you work on an element hidden behind a large shape without permanently deleting the shape?|Decrease Fill to exactly 0%.|Use the position lock on the background canvas.|Toggle the shape layer’s visibility icon to hide and show it as needed.|2
+11|Which colour mode should you select for a design intended for physical print production?|Grayscale|RGB|CMYK|Lab Color|2
+11|What is the primary function of the Move Tool in Photoshop?|Resize canvas pixel densities|Drag selections or layer elements across the canvas|Automatically delete complex background regions|Draw straight vector paths|1
+11|Which selection tool works like a pencil for drawing rough, freehand loops?|Magnetic Lasso Tool|Polygonal Lasso Tool|Magic Wand Tool|Freehand Lasso Tool|3
+11|Which selection mode removes an area you accidentally included in a selection?|New Selection|Add to Selection|Subtract from Selection|Intersect Selection|2
+12|“Misty morning fog” and “dramatic storm clouds” are examples of which prompt component?|Subject descriptors|Quality indicators|Atmospheric conditions|2
+12|What is the main purpose of a negative prompt in AI image generation?|To lower the image’s overall colour contrast and resolution.|To specify elements to exclude, such as glasses or blurry backgrounds.|To test how quickly the engine can render dark shadows.|1
+12|Why is character consistency challenging in AI image generation?|AI tools do not support multi-word prompts.|Changing the environment or pose can change the character’s facial features across images.|The aspect ratio must change every time the character moves.|1
+12|Which one-click tool removes an unwanted background from an uploaded product image?|Shape Masking|Background Remover (BG Remover)|Magic Media Prompt generator|1
+12|Why does Bulk Create generate eight pages when the dataset contains only four employee names?|The system makes duplicate copies to back up data.|The chosen business card template has a two-sided layout.|The software requires four extra pages to process text spacing.|1
+12|Which conditions provide naturally diffused, even lighting for product photography?|Direct, bright midday sunlight|A dark indoor room with yellow artificial bulbs|An overcast or cloudy day near a large window|2
+12|Which metric can indicate that visitors find a website’s content poor or irrelevant?|High-speed processing|A high bounce rate|Extensive backlinking|Responsive mobile layouts|1
+12|Which of these is a black-hat SEO practice that search engines can penalise?|Improving webpage load speed|Keyword stuffing, spam links, or hidden text|Earning organic backlinks from authoritative domains|Implementing clean sitemaps and headings|1
+12|What is a major disadvantage of display ads compared with search ads?|They cannot include images.|They require upfront costs and offer no targeting tools.|They face low user attention and banner blindness.|2
+12|What approach helps avoid the stress of creating marketing images right before posting?|Relying entirely on generic internet text loops|Batching photography sessions monthly or quarterly to build a content bank|Using automated stock photo platforms exclusively|1`;
+const Q=RAW.split("\n").map(l=>{const p=l.split("|");return{t:p[0],q:p[1],o:p.slice(2,-1),a:+p[p.length-1]}});
 const $=id=>document.getElementById(id);
 const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>';
 let deck=[],i=0,pass=0,shown=false,auto=false;
@@ -149,7 +199,7 @@ function render(){
   const c=Q[deck[i]];shown=false;
   $("tag").textContent="Test "+c.t;$("q").textContent=c.q;$("opts").innerHTML="";
   c.o.forEach((t,k)=>{const d=document.createElement("div");d.className="opt";d.id="o"+k;
-    const l=document.createElement("span");l.className="l";l.textContent="ABC"[k];
+    const l=document.createElement("span");l.className="l";l.textContent="ABCD"[k];
     const x=document.createElement("span");x.className="x";x.textContent=t;
     const m=document.createElement("span");m.className="k";m.innerHTML=TICK;
     d.append(l,x,m);d.onclick=()=>{if(!shown)reveal()};$("opts").appendChild(d)});
