@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Photography Q&A Memorizer</title>
+<meta name="claude:search" content="A flashcard-style study page that shows the SWAYAM Basics of Photography quiz questions one at a time in random order. Tap to reveal the correct answer, swipe or press next. Has an auto-reveal switch and a progress bar, no scoring. Similar to a flashcard trainer.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f5f2ec;--g1:#ffe3cc;--g2:#e3e7ff;--card:#fffdf9;--tx:#1f1b16;--mut:#7a7367;--bd:#e4ded2;--ac:#d9480f;--acs:#fff0e6;--ok:#e6f6ea;--okb:#2f9e55;--okt:#14532d;--sh:0 1px 2px rgba(60,40,10,.06),0 12px 32px rgba(60,40,10,.09);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141211;--g1:#2b1a0e;--g2:#151a30;--card:#1e1c1a;--tx:#f0ece4;--mut:#9b9488;--bd:#34302b;--ac:#ff8a4c;--acs:#2e2218;--ok:#14301c;--okb:#4cc26a;--okt:#c8f0d2;--sh:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#141211;--g1:#2b1a0e;--g2:#151a30;--card:#1e1c1a;--tx:#f0ece4;--mut:#9b9488;--bd:#34302b;--ac:#ff8a4c;--acs:#2e2218;--ok:#14301c;--okb:#4cc26a;--okt:#c8f0d2;--sh:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:radial-gradient(900px 500px at 8% -10%,var(--g1),transparent 60%),radial-gradient(800px 500px at 100% 0,var(--g2),transparent 55%),var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center}
+main{width:100%;max-width:680px;padding:22px 16px 36px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ac)}
+.brand .t{font-weight:600;font-size:16px;color:var(--tx);line-height:1.2}
+.brand .s{font-size:12px;color:var(--mut)}
+.tog{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);cursor:pointer;user-select:none}
+.tog input{position:absolute;opacity:0}
+.sw{width:36px;height:21px;border-radius:99px;background:var(--bd);position:relative;transition:background .2s}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.tog input:checked+.sw{background:var(--ac)}
+.tog input:checked+.sw:after{transform:translateX(15px)}
+.tog input:focus-visible+.sw{outline:2px solid var(--ac);outline-offset:2px}
+.prog{height:6px;border-radius:99px;background:var(--bd);overflow:hidden}
+.bar{height:100%;width:0;background:var(--ac);border-radius:99px;transition:width .35s ease}
+.meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin:8px 2px 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:26px 22px 14px;box-shadow:var(--sh);touch-action:pan-y}
+.card.in{animation:in .32s ease both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.chip{display:inline-block;background:var(--acs);color:var(--ac);font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:5px 11px;border-radius:99px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(21px,4.6vw,27px);line-height:1.32;margin:16px 0 22px;letter-spacing:-.01em}
+.opt{display:flex;align-items:center;gap:13px;border:1.5px solid var(--bd);border-radius:14px;padding:13px 14px;margin-bottom:11px;line-height:1.42;font-size:15.5px;cursor:pointer;transition:background .2s,border-color .2s,opacity .25s,transform .2s}
+.opt:hover{border-color:var(--mut)}
+.opt .l{flex:none;width:28px;height:28px;border-radius:50%;background:var(--acs);color:var(--ac);font-weight:600;font-size:13px;display:grid;place-items:center}
+.opt .x{flex:1}
+.opt .k{flex:none;width:22px;height:22px;color:var(--okb);opacity:0;transform:scale(.5);transition:all .25s}
+.opt.right{background:var(--ok);border-color:var(--okb);color:var(--okt);transform:scale(1.01)}
+.opt.right .l{background:var(--okb);color:#fff}
+.opt.right .k{opacity:1;transform:none}
+.opt.dim{opacity:.45}
+.ctrl{display:flex;gap:10px;margin-top:18px}
+button{font:inherit;cursor:pointer;border-radius:14px;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);height:54px;transition:transform .1s,background .2s}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.ic{width:54px;flex:none;font-size:26px;line-height:1;color:var(--mut)}
+.main{flex:1;font-weight:600;font-size:16px;background:var(--ac);border-color:var(--ac);color:#fff;box-shadow:0 6px 16px -6px var(--ac)}
+.hint{text-align:center;color:var(--mut);font-size:12px;margin:16px 0 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 2.5l4 7M21 8l-8 1M19.5 17l-5.5-5M12 21.5l-4-7M3 16l8-1M4.5 7l5.5 5"/></svg><div><div class="t">Photography Memorizer</div><div class="s">SWAYAM · Basics of Photography</div></div></div>
+<label class="tog"><input type="checkbox" id="auto"><span class="sw"></span><span>Auto-reveal</span></label>
+</header>
+<section class="card" id="card">
+<span class="chip" id="tag"></span>
+<h1 id="q"></h1>
+<div id="opts"></div>
+</section>
+<div class="ctrl"><button class="ic" id="prev" aria-label="Previous question">‹</button><button class="main" id="main">Show answer</button><button class="ic" id="skip" aria-label="Skip to next question">›</button></div>
+<p class="hint">Space: show answer / next · ← → or swipe to move · endless random order</p>
+</main>
+<script>
+const RAW=`1|Camera Obscura means|The Light Chambers|The Darkened Chambers|The Tight Chambers|1
+1|The first picture was printed by whom?|Times Life magazine|Indian Express|National Geographic|0
+1|______ was the first to make a permanent image.|Joseph Niepce|Louis Daguerre|Fox Talbot|0
+1|______ was taken in 1861.|First picture of a Person|First picture|First coloured photo|2
+1|First digital camera was ______.|Kodak DCS 10|Sony Mavica|Konica C35-AF|1
+1|What is the primary effect of increasing ISO in low light?|Faster focus|Increased grain or noise|Warmer colors|1
+1|Which lens type is best suited for capturing vast landscapes?|Telephoto (200mm)|Wide-angle (16mm)|Prime (50mm)|1
+1|The ‘Rule of Thirds’ involves dividing the frame into how many squares?|Four|Six|Nine|2
+1|Why do professional photographers prefer shooting early in the morning or late in the evening?|The level of light is at its highest absolute peak.|The sun is low, producing a beautiful light glow to illuminate the subject.|It entirely removes shadows from organic shapes.|1
+1|How is a “Shape” distinct from a “Form” in visual art terminology?|Shapes only occur in abstract photography.|Shape is two-dimensional, while Form introduces three-dimensionality through light and shadow.|Shape is three-dimensional, while Form is an outline.|1
+2|______ is a still camera designed primarily for simple operation.|Bridge camera|Mirrorless camera|Point and Shoot camera|2
+2|______ fills the gap between basic Point and Shoot cameras and Digital SLR cameras.|Bridge camera|Mirrorless camera|Point and Shoot camera|0
+2|Low vantage point refers to ______.|Objectivity|Weakness of subject|Dominance of subject|2
+2|Single-lens translucent (SLT) is owned by ______.|Kodak|Sony|Canon|1
+2|The viewed image differs from the image exposed on the sensor in ______.|SLR|DSLR|TLR|2
+2|In Shutter Priority (S) mode, which setting does the photographer control manually?|The sensor’s ISO sensitivity scale.|The size of the lens opening aperture.|The length of time the shutter stays open.|2
+2|Which type of lens features a fixed focal length and is frequently praised for low-light performance?|Zoom lens|Telephoto lens|Prime lens|2
+2|Which feature on the Sony Alpha 7 III stabilises shaky hands?|Real-time Eye AF|5-axis In-Body Image Stabilisation (IBIS)|Dual card recording|1
+2|Which viewfinder is free from parallax error?|Direct vision viewfinder|Single lens reflex viewfinder|Twin lens reflex viewfinder|1
+2|What distinct advantage does an Electronic Viewfinder (EVF) offer over an optical viewfinder?|It operates entirely without battery power.|It displays real-time exposure, colour, and effects before clicking the shutter.|It permanently eliminates image noise from high ISO levels.|1
+3|What happens when you change the aperture from f/11 to f/16?|Increase the light intake by half|Decrease the intake of light by half|Increase the light to double the amount|1
+3|Changing the shutter speed from 1/125 to 1/60 amounts to ______.|Slowing down the speed|Increasing the shutter speed|Makes no difference|0
+3|The DIN system of measuring light was started by the ______.|British|French|Germans|2
+3|ISO 100 or 200 is used for taking photographs in which conditions?|Sunny days|Overcast days|Morning or evening|0
+3|Glossy paper is good for ______.|Sharpness|Exhibition look|Importing prints|0
+3|Matte paper is good for ______.|Sharpness|Exhibition look|Exporting prints|1
+3|Firing mechanisms provide a facility for pressing the shutter ______.|As a remote|To show off|To surprise the subject|0
+3|When flash light reflects back from the retina along the same axis, which effect occurs?|Red eye|Blur eye|Orange eye|0
+3|Which flash technique produces soft, diffused lighting by reflecting light from a surface?|Direct Flash|Fill Flash|Bounce Flash|2
+3|What is the primary function of a tripod?|Increase image brightness|Improve autofocus speed|Stabilize the camera and reduce shake|2
+4|A telephoto lens is useful for shooting ______.|From close quarters|From a distance|Under low light|1
+4|Which statement describes a zoom lens?|It has a variable focal length.|It gives a circular image.|It cannot move from a telephoto to a wide-angle view.|0
+4|A diffusion filter is also known as a ______.|UV filter|Magic filter|Softening filter|2
+4|The basic purpose of a lens hood is to cut out ______.|Flare|Light|Dust|0
+4|When does coma occur?|A person goes to sleep forever.|The lens focuses at different points, resulting in a blur.|A comet lands on Earth.|1
+4|Which formula represents the creation of a photographic tone?|Hue + Black|Hue + White|Hue + Grey|2
+4|Astigmatism is a lens defect in which ______.|There are different curvatures along different planes of a lens.|This is a stigma on the defective lens manufacturers.|It is imaged as two shot lines parallel to each other.|0
+4|Which colour model is used natively in digital spaces and electronic screens?|CMYK|RYB|RGB|2
+4|When wildlife photographers Sudhir Shivaram and Shivang Mehta frame warm animal tones against dense green forests, which colour harmony are they using?|Analogous colours|Triadic colours|Complementary colours|2
+4|What compositional depth effect is created when you pair a warm foreground subject with a cool background?|The image loses its visual perspective and flattens out.|The eye goes to the warm area first, then travels into the cool distance, creating structural depth.|The camera sensor introduces digital colour artifacts.|1
+5|In the Golden Mean of Intersection, the lower-right intersection is used for subjects facing which corner of the frame?|Upper left|Upper right|Lower left|0
+5|What are the primary sources of light?|Natural and artificial|Disco lights and street lights|Artificial and moonlight|0
+5|Perspective gives us a sense of distance based on what?|The relative shape of the elements|The relative size of the elements|The relative distance of the elements|1
+5|Colour temperature is measured in ______.|Kelvin|Foreign height|ISO|0
+5|Very short wavelengths of visible light are perceived as ______.|Red|Yellow|Violet|2
+5|______ light causes sharply defined, deep shadows.|Diffused|Direct|Indirect|1
+5|Why do cloudy or foggy days produce soft light?|Clouds lower the sun’s colour temperature toward the blue end.|The sun is farther from Earth on cloudy or foggy days.|Clouds, moisture, and airborne particles reflect and scatter the sun’s rays.|2
+5|______ light produces well-defined, dark shadows and tends to originate from a point source.|Diffused|Soft|Hard|2
+5|______ light produces either soft shadows or no shadows at all.|Soft|Hard|Direct|0
+5|How does the physical size of a light source relate to the hardness of its light?|Larger sources produce harder light.|Smaller sources produce harder light.|Source size has no impact because only colour temperature determines hardness.|1
+6|What is an automated print machine used for?|Printing currency notes|Minting coins|Making computerised prints|2
+6|Film can be dried using ______.|A drier|A heater|A matchstick|0
+6|Which of the following can be used to process sheet film?|Single film tank|Three film tank|A deep tank|2
+6|What does split lighting achieve?|Fully bright exposure|Balanced studio exposure|Dramatic contrast and depth|2
+6|Which lighting setup is named after a Dutch painter known for his high-contrast lighting style?|Rembrandt|Loop|Broad|0
+6|What is the time and temperature method used for?|Checking the weather outside|Measuring the temperature in the room|Making prints|2
+6|What is another term for “available light”?|High-key synchronization light|Ambient or practical light|Triggered accent light|1
+6|What is the role of a fill light?|Increase harsh shadows|Illuminate only the background|Reduce shadows created by the key light|2
+6|What kind of image does a diffuser-type enlarger produce?|Contrast|Evenly lit|Dark tones|1
+7|A good portrait is a picture that says something about the ______.|Person|Place|Event|0
+7|Which colours disappear first as a diver goes deeper underwater because of light absorption?|Blues and purples|Greens and cyans|Reds, oranges, and yellows|2
+7|What takes top priority in travel photographer Ignacio Palacios’s workflow?|Colour saturation curves|Composition|Premium camera brand selection|1
+7|Why do automotive photographers recommend longer telephoto lenses over wide-angle lenses when shooting vehicles?|Telephoto lenses make the car look significantly smaller.|Wide-angle lenses can distort lines and make the vehicle look unnaturally stretched.|Telephoto lenses automatically erase reflections from the car doors.|1
+7|How did food photographer Ben Cole demonstrate how much effort food styling takes?|By spending several hours planning and shooting a single image using stand-in food.|By using digital 3D models instead of real plates.|By processing all his finished images in black and white.|0
+7|Fashion photographer Lindsay Adler creates dramatic, bold moods using studio flashes and ______.|White muslin background cloths|Coloured gels placed over studio lights|Miniature fisheye lens setups|1
+7|Besides capturing street moments, how has Saurabh Chatterjee made his biggest impact on contemporary Indian photography?|By inventing new camera sensor designs|By training thousands of students through workshops|By documenting the American Civil War|1
+7|Which pioneering photographer was born in Calcutta and favoured emotional mood and soft focus over technical sharpness?|Dorothea Lange|Annie Leibovitz|Julia Margaret Cameron|2
+7|Which three lights make up the classic studio three-point lighting setup?|High-key light, low-key light, and Paramount light|Main light, fill light, and back light|Butterfly light, shadow light, and background light|1
+7|Which Indian photographer used vivid Kodachrome film to document markets and ghats and gained recognition at MoMA and Tate Modern?|Raghu Rai|Raghubir Singh|Saurabh Chatterjee|1`;
+const Q=RAW.split("\n").map(l=>{const p=l.split("|");return{t:p[0],q:p[1],o:[p[2],p[3],p[4]],a:+p[5]}});
+const $=id=>document.getElementById(id);
+const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>';
+let deck=[],i=0,pass=0,shown=false,auto=false;
+try{auto=localStorage.getItem("auto")==="1"}catch(e){}
+$("auto").checked=auto;
+function shuffle(){deck=Q.map((_,k)=>k);for(let k=deck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[deck[k],deck[j]]=[deck[j],deck[k]]}}
+function setBtn(){$("main").textContent=shown?"Next question ›":"Show answer"}
+function reveal(){const c=Q[deck[i]];shown=true;c.o.forEach((_,k)=>$("o"+k).classList.add(k===c.a?"right":"dim"));setBtn()}
+function render(){
+  const c=Q[deck[i]];shown=false;
+  $("tag").textContent="Test "+c.t;$("q").textContent=c.q;$("opts").innerHTML="";
+  c.o.forEach((t,k)=>{const d=document.createElement("div");d.className="opt";d.id="o"+k;
+    const l=document.createElement("span");l.className="l";l.textContent="ABC"[k];
+    const x=document.createElement("span");x.className="x";x.textContent=t;
+    const m=document.createElement("span");m.className="k";m.innerHTML=TICK;
+    d.append(l,x,m);d.onclick=()=>{if(!shown)reveal()};$("opts").appendChild(d)});
+  const cd=$("card");cd.classList.remove("in");void cd.offsetWidth;cd.classList.add("in");
+  setBtn();if(auto)reveal();
+}
+function next(){
+  i++;
+  if(i>=deck.length){const last=deck[deck.length-1];do{shuffle()}while(deck[0]===last);i=0;pass++}
+  render();
+}
+function prev(){if(i>0){i--;render()}}
+$("main").onclick=()=>shown?next():reveal();
+$("skip").onclick=next;$("prev").onclick=prev;
+$("auto").onchange=e=>{auto=e.target.checked;try{localStorage.setItem("auto",auto?"1":"0")}catch(x){}if(auto&&!shown)reveal()};
+document.addEventListener("keydown",e=>{
+  if(e.code==="Space"||e.key==="Enter"){e.preventDefault();shown?next():reveal()}
+  else if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")prev();
+});
+let sx=null;
+$("card").addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
+$("card").addEventListener("touchend",e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(d<-60)next();else if(d>60)prev()});
+shuffle();render();
+</script>
+</body>
+</html>
